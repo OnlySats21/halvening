@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALVENING — Bitcoin Halving Countdown 2028</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #f7931a;
+  --orange2: #ffaa44;
+  --orange-dim: rgba(247,147,26,0.12);
+  --orange-border: rgba(247,147,26,0.22);
+  --orange-border2: rgba(247,147,26,0.55);
+  --bg:  #050709;
+  --bg2: #0a0e14;
+  --bg3: #10161f;
+  --text: #d4c9b8;
+  --text-dim: #4a5a6a;
+  --white: #f0ebe2;
+  --orb: 'Orbitron', sans-serif;
+  --serif: 'Cormorant Garamond', serif;
+  --mono: 'Share Tech Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);min-height:100vh;overflow-x:hidden}
+
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(247,147,26,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(247,147,26,0.025) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(247,147,26,0.06) 0%,transparent 70%);pointer-events:none;z-index:0}
+
+/* ── HEADER ── */
+header{position:relative;z-index:10;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:rgba(5,7,9,0.96);border-bottom:1px solid var(--orange-border);backdrop-filter:blur(20px);animation:slideDown .5s ease both}
+
+.logo{display:flex;align-items:center;gap:20px}
+
+/* ── SPLIT ANIMATED LOGO ── */
+.logo-split{font-family:var(--orb);font-size:28px;font-weight:900;letter-spacing:5px;line-height:1;position:relative;display:flex;align-items:center}
+
+.logo-half-left{color:var(--white);display:inline-block;animation:halv-breathe 3s ease-in-out infinite;transform-origin:right center}
+.logo-half-right{color:var(--orange);display:inline-block;animation:ening-glow 3s ease-in-out infinite;transform-origin:left center;filter:drop-shadow(0 0 8px rgba(247,147,26,0.4))}
+
+@keyframes halv-breathe{
+  0%,100%{opacity:.65;transform:translateX(0) scaleX(1)}
+  50%{opacity:1;transform:translateX(-1.5px) scaleX(1.01)}
+}
+@keyframes ening-glow{
+  0%,100%{filter:drop-shadow(0 0 6px rgba(247,147,26,0.3));opacity:1}
+  50%{filter:drop-shadow(0 0 20px rgba(247,147,26,1)) drop-shadow(0 0 40px rgba(247,147,26,0.3));opacity:1}
+}
+
+/* The animated cut — a vertical light slash between HALV and ENING */
+.logo-cut{
+  display:inline-block;
+  width:2px;height:26px;
+  margin:0 3px;
+  border-radius:1px;
+  flex-shrink:0;
+  background:linear-gradient(to bottom,transparent 0%,var(--orange) 40%,#fff 50%,var(--orange) 60%,transparent 100%);
+  animation:cut-slash 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 4px var(--orange));
+}
+@keyframes cut-slash{
+  0%,100%{opacity:.4;height:20px;background:linear-gradient(to bottom,transparent,rgba(247,147,26,0.5),transparent)}
+  45%{opacity:.2;height:16px;transform:scaleY(.8)}
+  50%{opacity:1;height:34px;transform:scaleY(1.2);background:linear-gradient(to bottom,transparent 0%,var(--orange) 30%,#ffffff 50%,var(--orange) 70%,transparent 100%);filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 6px var(--orange))}
+  55%{opacity:.3;height:16px;transform:scaleY(.8)}
+}
+
+/* Gold shimmer sweeps across the full title */
+.logo-split::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);animation:logo-shimmer 3s ease-in-out infinite;pointer-events:none}
+@keyframes logo-shimmer{0%{left:-80%;opacity:0}10%{opacity:1}40%{left:150%;opacity:1}41%,100%{left:150%;opacity:0}}
+
+.logo-tagline{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text-dim);margin-top:4px;text-transform:uppercase}
+
+.hdr-right{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;color:var(--orange);letter-spacing:2px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange);animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ── PAGE ── */
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:40px 40px 100px;display:flex;flex-direction:column;gap:20px}
+
+.section-rule{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:9px;letter-spacing:4px;color:var(--text-dim);text-transform:uppercase}
+.section-rule::before,.section-rule::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--orange-border))}
+.section-rule::after{background:linear-gradient(to left,transparent,var(--orange-border))}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,rgba(247,147,26,0.07),rgba(247,147,26,0.02));
+  border:1px solid var(--orange-border2);border-radius:4px;
+  padding:44px 48px;
+  display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;
+  position:relative;overflow:hidden;
+  animation:slideUp .6s ease .1s both;
+}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(247,147,26,0.07),transparent 70%);pointer-events:none}
+
+.hero-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:4px;color:var(--text-dim);text-transform:uppercase;margin-bottom:12px}
+.hero-title{font-family:var(--serif);font-size:58px;font-weight:300;color:var(--white);line-height:1.1;letter-spacing:-0.5px;position:relative;display:inline-block}
+.hero-title em{font-style:italic;color:var(--orange)}
+.hero-title::after{content:'';display:block;width:60px;height:1px;background:var(--orange);margin-top:16px;animation:scan-in 1s ease .8s both}
+.hero-sub{font-family:var(--serif);font-size:17px;font-weight:300;color:var(--text-dim);margin-top:12px;font-style:italic;line-height:1.6}
+.hero-details{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.hd-item{display:flex;flex-direction:column;gap:4px}
+.hd-label{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase}
+.hd-value{font-family:var(--orb);font-size:14px;font-weight:700;color:var(--orange)}
+
+/* ── COUNTDOWN ── */
+.countdown-wrap{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.cblock{background:var(--bg2);border:1px solid var(--orange-border2);border-radius:4px;padding:20px 22px;text-align:center;min-width:88px;position:relative;overflow:hidden;transition:transform .15s ease}
+.cblock:hover{transform:translateY(-2px)}
+.cblock::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--orange),transparent)}
+.cnum{font-family:var(--orb);font-size:46px;font-weight:900;color:var(--orange);line-height:1;filter:drop-shadow(0 0 10px rgba(247,147,26,0.6));transition:transform .12s ease,opacity .12s ease}
+.clbl{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;margin-top:6px}
+.csep{font-family:var(--orb);font-size:30px;font-weight:900;color:rgba(247,147,26,0.25);padding-bottom:18px}
+
+/* ── PROGRESS ── */
+.progress-card{background:var(--bg2);border:1px solid var(--orange-border);border-radius:4px;padding:24px 28px;animation:slideUp .6s ease .15s both}
+.prog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.prog-title{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase}
+.prog-pct{font-family:var(--orb);font-size:20px;font-weight:900;color:var(--orange);filter:drop-shadow(0 0 6px rgba(247,147,26,0.5))}
+.prog-bar{height:8px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(to right,var(--orange),var(--orange2));border-radius:4px;box-shadow:0 0 10px rgba(247,147,26,0.4);transition:width 1.5s cubic-bezier(.4,0,.2,1);position:relative}
+.prog-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:2px;background:#fff;opacity:.7;border-radius:2px}
+.prog-labels{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-size:9px;color:var(--text-dim)}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;animation:slideUp .6s ease .2s both}
+.scard{background:var(--bg2);border:1px solid var(--orange-border);border-radius:4px;padding:18px 20px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.scard:hover{border-color:var(--orange-border2);transform:translateY(-2px)}
+.scard::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:1px;background:var(--orange);opacity:.35}
+.sc-label{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px}
+.sc-val{font-family:var(--orb);font-size:26px;font-weight:900;color:var(--orange);line-height:1;filter:drop-shadow(0 0 5px rgba(247,147,26,0.4))}
+.sc-sub{font-family:var(--mono);font-size:9px;color:var(--text-dim);margin-top:5px}
+
+/* ── HISTORY ── */
+.history-section{background:var(--bg2);border:1px solid var(--orange-border);border-radius:4px;padding:24px 28px;animation:slideUp .6s ease .3s both}
+.history-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.hcard{background:var(--bg3);border:1px solid var(--orange-border);border-radius:4px;padding:18px 16px;text-align:center;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
+.hcard:hover{border-color:var(--orange-border2);transform:translateY(-3px)}
+.hcard.next{border-color:var(--orange);background:linear-gradient(135deg,rgba(247,147,26,0.09),rgba(247,147,26,0.02))}
+.hcard.next::before{content:'NEXT';position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:7px;letter-spacing:2px;color:var(--orange);background:rgba(247,147,26,0.15);border:1px solid rgba(247,147,26,0.3);border-radius:3px;padding:1px 5px}
+.hc-num{font-family:var(--orb);font-size:10px;font-weight:700;color:var(--text-dim);letter-spacing:2px;margin-bottom:10px}
+.hc-date{font-family:var(--serif);font-size:15px;color:var(--white);margin-bottom:4px}
+.hc-block{font-family:var(--mono);font-size:9px;color:var(--text-dim);margin-bottom:12px}
+.hc-reward{display:flex;justify-content:center;align-items:center;gap:6px;font-family:var(--orb);font-size:13px;font-weight:700}
+.hc-from{color:var(--text-dim);text-decoration:line-through;font-size:11px}
+.hc-to{color:var(--orange);filter:drop-shadow(0 0 4px rgba(247,147,26,0.5))}
+.hc-price{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05)}
+.hcp-label{font-family:var(--mono);font-size:8px;color:var(--text-dim);letter-spacing:1px;margin-bottom:4px}
+.hcp-val{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--white)}
+.hcp-gain{font-family:var(--mono);font-size:9px;color:var(--orange);margin-top:3px}
+
+/* ── BOTTOM ── */
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;animation:slideUp .6s ease .4s both}
+.info-card{background:var(--bg2);border:1px solid var(--orange-border);border-radius:4px;padding:22px 24px}
+.info-title{font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.info-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--orange-border2),transparent)}
+.dr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-family:var(--mono);font-size:13px}
+.dr:last-child{border-bottom:none}
+.dl{color:var(--text-dim)}
+.dv{color:var(--orange);font-weight:bold}
+.dv.g{color:#88ffcc}
+
+/* ── TICKER ── */
+.ticker{height:44px;background:rgba(5,7,9,.98);border-top:1px solid var(--orange-border);display:flex;align-items:center;overflow:hidden;position:fixed;bottom:0;left:0;right:0;z-index:20}
+.tick-tag{background:var(--orange);color:#000;font-family:var(--orb);font-size:9px;font-weight:900;letter-spacing:3px;padding:0 18px;height:100%;display:flex;align-items:center;flex-shrink:0}
+.tick-scroll{flex:1;overflow:hidden;white-space:nowrap}
+.tick-inner{display:inline-block;animation:tickscroll 65s linear infinite;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--text-dim)}
+@keyframes tickscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-inner .o{color:var(--orange)}
+.tick-inner .w{color:var(--white)}
+
+/* ── ANIMATIONS ── */
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scan-in{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  header{padding:0 18px;height:64px}
+  .logo-split{font-size:20px;letter-spacing:3px}
+  .logo-tagline{display:none}
+  .hdr-right{font-size:8px;letter-spacing:1px}
+  .page{padding:20px 16px 100px;gap:14px}
+  .hero{padding:24px 20px;grid-template-columns:1fr;gap:24px}
+  .hero-title{font-size:34px}
+  .countdown-wrap{justify-content:center;gap:6px;flex-wrap:wrap}
+  .cblock{padding:14px 16px;min-width:72px}
+  .cnum{font-size:30px}
+  .csep{font-size:22px;padding-bottom:12px}
+  .stats-row{grid-template-columns:1fr 1fr;gap:10px}
+  .history-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .bottom-grid{grid-template-columns:1fr}
+  .hero-details{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div>
+      <div class="logo-split">
+        <span class="logo-half-left">HALV</span><span class="logo-cut"></span><span class="logo-half-right">ENING</span>
+      </div>
+      <div class="logo-tagline">Bitcoin Halving Countdown · 2028 · Live Data</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="live-dot"></div>
+    LIVE · BLOCKCHAIN.INFO · COINGECKO
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">Next Bitcoin Halving</div>
+      <div class="hero-title">Block <em>1,050,000</em></div>
+      <div class="hero-sub">The reward cuts in half. Supply shock incoming.</div>
+      <div class="hero-details">
+        <div class="hd-item"><div class="hd-label">Est. Date</div><div class="hd-value">~Apr 2028</div></div>
+        <div class="hd-item"><div class="hd-label">Current Block</div><div class="hd-value" id="cur-block">Loading...</div></div>
+        <div class="hd-item"><div class="hd-label">Blocks Left</div><div class="hd-value" id="blocks-left">—</div></div>
+        <div class="hd-item"><div class="hd-label">BTC Price</div><div class="hd-value" id="btc-price">Loading...</div></div>
+      </div>
+    </div>
+    <div class="countdown-wrap">
+      <div class="cblock"><div class="cnum" id="cd-d">--</div><div class="clbl">Days</div></div>
+      <div class="csep">:</div>
+      <div class="cblock"><div class="cnum" id="cd-h">--</div><div class="clbl">Hours</div></div>
+      <div class="csep">:</div>
+      <div class="cblock"><div class="cnum" id="cd-m">--</div><div class="clbl">Mins</div></div>
+      <div class="csep">:</div>
+      <div class="cblock"><div class="cnum" id="cd-s">--</div><div class="clbl">Secs</div></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-card">
+    <div class="prog-head">
+      <div class="prog-title">Cycle Progress · Block 840,000 → 1,050,000</div>
+      <div class="prog-pct" id="prog-pct">—%</div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-labels">
+      <span>Halving #4 · Apr 20 2024</span>
+      <span>Halving #5 · ~Apr 2028</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="scard">
+      <div class="sc-label">Days Until Halving</div>
+      <div class="sc-val" id="s-days">—</div>
+      <div class="sc-sub">~April 2028</div>
+    </div>
+    <div class="scard">
+      <div class="sc-label">Blocks Remaining</div>
+      <div class="sc-val" id="s-blocks">—</div>
+      <div class="sc-sub">Until block 1,050,000</div>
+    </div>
+    <div class="scard">
+      <div class="sc-label">Current Daily Issuance</div>
+      <div class="sc-val">~450 BTC</div>
+      <div class="sc-sub">3.125 BTC × 144 blocks/day</div>
+    </div>
+    <div class="scard">
+      <div class="sc-label">Post-Halving Issuance</div>
+      <div class="sc-val">~225 BTC</div>
+      <div class="sc-sub">1.5625 BTC × 144 blocks/day</div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history-section">
+    <div class="section-rule">All Bitcoin Halvings</div>
+    <div class="history-grid">
+      <div class="hcard">
+        <div class="hc-num">HALVING #1</div>
+        <div class="hc-date">Nov 28, 2012</div>
+        <div class="hc-block">Block 210,000</div>
+        <div class="hc-reward"><span class="hc-from">50</span><span style="color:var(--text-dim)">→</span><span class="hc-to">25 BTC</span></div>
+        <div class="hc-price"><div class="hcp-label">Price at halving</div><div class="hcp-val">$12.35</div><div class="hcp-gain">+8,069% peak</div></div>
+      </div>
+      <div class="hcard">
+        <div class="hc-num">HALVING #2</div>
+        <div class="hc-date">Jul 9, 2016</div>
+        <div class="hc-block">Block 420,000</div>
+        <div class="hc-reward"><span class="hc-from">25</span><span style="color:var(--text-dim)">→</span><span class="hc-to">12.5 BTC</span></div>
+        <div class="hc-price"><div class="hcp-label">Price at halving</div><div class="hcp-val">$650</div><div class="hcp-gain">+2,969% peak</div></div>
+      </div>
+      <div class="hcard">
+        <div class="hc-num">HALVING #3</div>
+        <div class="hc-date">May 11, 2020</div>
+        <div class="hc-block">Block 630,000</div>
+        <div class="hc-reward"><span class="hc-from">12.5</span><span style="color:var(--text-dim)">→</span><span class="hc-to">6.25 BTC</span></div>
+        <div class="hc-price"><div class="hcp-label">Price at halving</div><div class="hcp-val">$8,600</div><div class="hcp-gain">+716% peak</div></div>
+      </div>
+      <div class="hcard">
+        <div class="hc-num">HALVING #4</div>
+        <div class="hc-date">Apr 20, 2024</div>
+        <div class="hc-block">Block 840,000</div>
+        <div class="hc-reward"><span class="hc-from">6.25</span><span style="color:var(--text-dim)">→</span><span class="hc-to">3.125 BTC</span></div>
+        <div class="hc-price"><div class="hcp-label">Price at halving</div><div class="hcp-val">$63,800</div><div class="hcp-gain">+97% peak so far</div></div>
+      </div>
+      <div class="hcard next">
+        <div class="hc-num">HALVING #5</div>
+        <div class="hc-date">~Apr 2028</div>
+        <div class="hc-block">Block 1,050,000</div>
+        <div class="hc-reward"><span class="hc-from">3.125</span><span style="color:var(--text-dim)">→</span><span class="hc-to">1.5625 BTC</span></div>
+        <div class="hc-price"><div class="hcp-label">Current price</div><div class="hcp-val" id="h5-price">Loading...</div><div class="hcp-gain" style="color:var(--orange)">~730 days away</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-grid" style="grid-template-columns:1fr">
+    <div class="info-card">
+      <div class="info-title">Halving Cycle Facts</div>
+      <div class="dr"><span class="dl">Blocks per cycle</span><span class="dv">210,000</span></div>
+      <div class="dr"><span class="dl">Target block time</span><span class="dv">10 min</span></div>
+      <div class="dr"><span class="dl">Avg cycle duration</span><span class="dv">~4 years</span></div>
+      <div class="dr"><span class="dl">Total halvings ever</span><span class="dv">33 (final ~2140)</span></div>
+      <div class="dr"><span class="dl">Halvings completed</span><span class="dv g">4 of 33</span></div>
+      <div class="dr"><span class="dl">% of BTC already mined</span><span class="dv">95.24%</span></div>
+      <div class="dr"><span class="dl">BTC left to mine ever</span><span class="dv g">~1.00M BTC</span></div>
+      <div class="dr"><span class="dl">99% of all BTC mined by</span><span class="dv">~2035</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CREDIT -->
+<div style="text-align:center;padding:16px 40px 20px;font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(74,90,106,0.8);letter-spacing:2px;">
+  BUILT BY &nbsp;<a href="https://x.com/aastack" target="_blank" rel="noopener" style="color:#f7931a;text-decoration:none;border-bottom:1px solid rgba(247,147,26,0.4);padding-bottom:1px;transition:all .2s" onmouseover="this.style.borderColor='#f7931a';this.style.textShadow='0 0 8px rgba(247,147,26,0.5)'" onmouseout="this.style.borderColor='rgba(247,147,26,0.4)';this.style.textShadow='none'">@AASTACK</a> &nbsp;·&nbsp; FOLLOW ON 𝕏 FOR MORE BITCOIN TOOLS 🟠
+</div>
+
+<div class="ticker">
+  <div class="tick-tag">HALVENING</div>
+  <div class="tick-scroll">
+    <div class="tick-inner">
+      &nbsp;&nbsp;<span class="o">⚡</span> NEXT HALVING: BLOCK 1,050,000 · ~APRIL 2028 &nbsp;|&nbsp; <span class="w">REWARD DROPS: 3.125 → 1.5625 BTC PER BLOCK</span> &nbsp;|&nbsp; <span class="o">DAILY ISSUANCE CUTS IN HALF: 450 → 225 BTC/DAY</span> &nbsp;|&nbsp; HALVING #1 NOV 2012: $12 → $1,100 PEAK (+8,069%) &nbsp;|&nbsp; HALVING #2 JUL 2016: $650 → $19,891 PEAK (+2,969%) &nbsp;|&nbsp; <span class="o">HALVING #3 MAY 2020: $8,600 → $69,000 PEAK (+716%)</span> &nbsp;|&nbsp; HALVING #4 APR 2024: $63,800 → $124,774 PEAK SO FAR &nbsp;|&nbsp; BUILT BY <span class="o">@AASTACK</span> ON 𝕏 &nbsp;|&nbsp; SUPPLY IS MATH. DEMAND IS HUMAN NATURE. &nbsp;|&nbsp; <span class="w">21 MILLION. HARD CAP. IMMUTABLE. FOREVER.</span> &nbsp;|&nbsp; &nbsp;&nbsp;<span class="o">⚡</span> NEXT HALVING: BLOCK 1,050,000 · ~APRIL 2028 &nbsp;|&nbsp; <span class="w">REWARD DROPS: 3.125 → 1.5625 BTC PER BLOCK</span> &nbsp;|&nbsp; <span class="o">DAILY ISSUANCE CUTS IN HALF: 450 → 225 BTC/DAY</span> &nbsp;|&nbsp; HALVING #1 NOV 2012: $12 → $1,100 PEAK (+8,069%) &nbsp;|&nbsp; HALVING #2 JUL 2016: $650 → $19,891 PEAK (+2,969%) &nbsp;|&nbsp; <span class="o">HALVING #3 MAY 2020: $8,600 → $69,000 PEAK (+716%)</span> &nbsp;|&nbsp; HALVING #4 APR 2024: $63,800 → $124,774 PEAK SO FAR &nbsp;|&nbsp; BUILT BY <span class="o">@AASTACK</span> ON 𝕏 &nbsp;|&nbsp; SUPPLY IS MATH. DEMAND IS HUMAN NATURE. &nbsp;|&nbsp; <span class="w">21 MILLION. HARD CAP. IMMUTABLE. FOREVER.</span> &nbsp;|&nbsp; &nbsp;&nbsp;
+    </div>
+  </div>
+</div>
+
+<script>
+const HALVING_BLOCK = 1050000;
+const LAST_HALVING_BLOCK = 840000;
+const AVG_BLOCK_MS = 10 * 60 * 1000;
+const pad = n => String(Math.floor(n)).padStart(2,'0');
+const $ = id => document.getElementById(id);
+
+async function fetchData() {
+  let price = 74000, blockHeight = 945220;
+  try {
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd',{signal:AbortSignal.timeout(8000)});
+    if(r.ok){const d=await r.json();price=Math.round(d.bitcoin.usd);}
+  } catch(e){}
+  try {
+    const r = await fetch('https://blockchain.info/q/getblockcount',{signal:AbortSignal.timeout(8000)});
+    if(r.ok){blockHeight=parseInt(await r.text());}
+  } catch(e){}
+  return {price,blockHeight};
+}
+
+function render(blockHeight, price) {
+  const blocksLeft = Math.max(0, HALVING_BLOCK - blockHeight);
+  const msLeft = blocksLeft * AVG_BLOCK_MS;
+  const halvingDate = new Date(Date.now() + msLeft);
+  const totalBlocks = HALVING_BLOCK - LAST_HALVING_BLOCK;
+  const doneBlocks = blockHeight - LAST_HALVING_BLOCK;
+  const pct = Math.min(100, Math.max(0, (doneBlocks / totalBlocks) * 100));
+
+  $('cur-block').textContent = blockHeight.toLocaleString();
+  $('blocks-left').textContent = blocksLeft.toLocaleString();
+  $('btc-price').textContent = '$' + price.toLocaleString();
+  $('s-days').textContent = Math.floor(msLeft / 86400000).toLocaleString();
+  $('s-blocks').textContent = blocksLeft.toLocaleString();
+  $('prog-pct').textContent = pct.toFixed(1) + '%';
+  $('h5-price').textContent = '$' + price.toLocaleString();
+  setTimeout(() => { $('prog-fill').style.width = pct + '%'; }, 400);
+
+  const prev = {d:'',h:'',m:'',s:''};
+  function tick() {
+    const now = Date.now();
+    const rem = Math.max(0, halvingDate.getTime() - now);
+    const d = Math.floor(rem / 86400000);
+    const h = Math.floor((rem % 86400000) / 3600000);
+    const m = Math.floor((rem % 3600000) / 60000);
+    const s = Math.floor((rem % 60000) / 1000);
+    const vals = [['cd-d', d.toLocaleString(), 'd'],['cd-h',pad(h),'h'],['cd-m',pad(m),'m'],['cd-s',pad(s),'s']];
+    vals.forEach(([id,val,key]) => {
+      if(prev[key] !== val) {
+        const el = $(id);
+        if(el) {
+          el.style.transform = 'translateY(-6px)';
+          el.style.opacity = '0.3';
+          setTimeout(() => { el.textContent = val; el.style.transform = 'translateY(0)'; el.style.opacity = '1'; }, 130);
+          prev[key] = val;
+        }
+      }
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  setInterval(async () => {
+    try {
+      const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd',{signal:AbortSignal.timeout(6000)});
+      if(r.ok){const d=await r.json();const p=Math.round(d.bitcoin.usd);$('btc-price').textContent='$'+p.toLocaleString();$('h5-price').textContent='$'+p.toLocaleString();}
+    }catch(e){}
+  }, 60*1000);
+}
+
+(async()=>{const {price,blockHeight}=await fetchData();render(blockHeight,price);})();
+</script>
+</body>
+</html>
